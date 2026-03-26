@@ -17,6 +17,7 @@ const Sidebar = () => {
   const menuItems = [
     { name: 'Dashboard', icon: <LayoutDashboard size={20} />, path: '/' },
     { name: 'Summary', icon: <FileText size={20} />, path: '/summary' },
+    { name: 'AI Lectures', icon: <Zap size={20} />, path: '/lecture' },
     { name: 'Quiz AI', icon: <HelpCircle size={20} />, path: '/quiz' },
     { name: 'Flashcards', icon: <Layers size={20} />, path: '/flashcards' },
     { name: 'Study Chat', icon: <MessageSquare size={20} />, path: '/chat' },

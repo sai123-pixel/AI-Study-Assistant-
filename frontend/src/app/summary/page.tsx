@@ -29,8 +29,10 @@ export default function SummaryPage() {
     try {
       const res = await axios.post('http://localhost:8000/summary', { filename });
       setSummary(res.data.summary);
-    } catch (err) {
-      setError("Failed to generate summary. Is the backend running?");
+    } catch (err: any) {
+      console.error(err);
+      const detail = err.response?.data?.detail || "Is the backend running?";
+      setError(`Failed to generate summary. ${detail}`);
     } finally {
       setLoading(false);
     }

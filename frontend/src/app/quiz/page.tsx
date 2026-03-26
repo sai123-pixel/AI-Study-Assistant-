@@ -37,7 +37,7 @@ export default function QuizPage() {
     
     try {
       const res = await axios.post('http://localhost:8000/quiz', { filename });
-      setQuiz(res.data.quiz);
+      setQuiz(res.data.quiz || []);
     } catch (err) {
       setError("Failed to load quiz. AI might be busy.");
     } finally {
@@ -75,7 +75,7 @@ export default function QuizPage() {
         </div>
         <div className="glass glass-card" style={{ padding: '0.5rem 1rem', display: 'flex', alignItems: 'center', gap: '1rem' }}>
           <Trophy size={20} color="var(--warning)" />
-          <span style={{ fontWeight: 700 }}>{score} / {quiz.length}</span>
+          <span style={{ fontWeight: 700 }}>{score} / {quiz?.length ?? 0}</span>
         </div>
       </header>
 
@@ -105,17 +105,17 @@ export default function QuizPage() {
           </p>
           <button onClick={fetchQuiz} className="btn btn-primary">Try Again</button>
         </motion.div>
-      ) : quiz.length > 0 ? (
+      ) : (quiz && quiz.length > 0) ? (
         <div style={{ maxWidth: '800px', margin: '0 auto' }}>
           <div style={{ display: 'flex', justifyContent: 'space-between', marginBottom: '1rem', color: 'var(--text-secondary)', fontSize: '0.9rem' }}>
-            <span>Question {currentIndex + 1} of {quiz.length}</span>
-            <span style={{ color: 'var(--accent-primary)', fontWeight: 600 }}>{quiz[currentIndex].difficulty}</span>
+            <span>Question {currentIndex + 1} of {quiz?.length ?? 0}</span>
+            <span style={{ color: 'var(--accent-primary)', fontWeight: 600 }}>{quiz[currentIndex]?.difficulty}</span>
           </div>
           
           <div className="progress-bar" style={{ height: '6px', background: 'var(--bg-secondary)', borderRadius: '3px', marginBottom: '3rem', overflow: 'hidden' }}>
             <motion.div 
               initial={{ width: 0 }}
-              animate={{ width: `${((currentIndex + 1) / quiz.length) * 100}%` }}
+              animate={{ width: `${((currentIndex + 1) / (quiz?.length ?? 1)) * 100}%` }}
               style={{ height: '100%', background: 'linear-gradient(90deg, var(--accent-primary), var(--accent-secondary))' }} 
             />
           </div>
@@ -129,11 +129,11 @@ export default function QuizPage() {
               className="glass glass-card"
               style={{ padding: '3rem' }}
             >
-              <h2 style={{ marginBottom: '2.5rem', lineHeight: '1.4' }}>{quiz[currentIndex].question}</h2>
+              <h2 style={{ marginBottom: '2.5rem', lineHeight: '1.4' }}>{quiz[currentIndex]?.question}</h2>
               
               <div style={{ display: 'flex', flexDirection: 'column', gap: '1rem' }}>
-                {Object.entries(quiz[currentIndex].options).map(([key, value]) => {
-                  const isCorrect = key === quiz[currentIndex].correct_answer;
+                {Object.entries(quiz[currentIndex]?.options || {}).map(([key, value]) => {
+                  const isCorrect = key === quiz[currentIndex]?.correct_answer;
                   const isSelected = selected === key;
                   let borderColor = 'var(--glass-border)';
                   let bg = 'rgba(255,255,255,0.03)';

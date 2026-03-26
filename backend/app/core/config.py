@@ -10,7 +10,7 @@ class Config:
     EXTRACTED_TEXT_DIR = "extracted_text"
     
     # AI Config
-    DEFAULT_MODEL = "gemini-flash-latest"
+    DEFAULT_MODEL = "gemini-flash-lite-latest"
     AVAILABLE_MODELS = [
         "gemini-flash-latest",
         "gemini-flash-lite-latest",

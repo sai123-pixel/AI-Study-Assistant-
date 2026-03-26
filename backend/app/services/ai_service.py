@@ -103,3 +103,32 @@ class AIService:
         """
         response = model.generate_content(prompt)
         return response.text
+
+    @staticmethod
+    async def generate_lecture(context: str):
+        model = genai.GenerativeModel(Config.DEFAULT_MODEL)
+        prompt = f"""
+        Act as a professional university professor. Create an engaging, structured lecture based on the following document content.
+        Break it down into logical parts and use an educational tone.
+        
+        Required JSON Structure:
+        {{
+            "title": "Clear and engaging lecture title",
+            "introduction": "Engaging intro setting the stage",
+            "sections": [
+                {{
+                    "heading": "Topic heading",
+                    "content": "Detailed explanation with examples",
+                    "key_takeaway": "One sentence summary of this section"
+                }}
+            ],
+            "analogy": "A simple real-world analogy to explain the core concept",
+            "conclusion": "Final wrap-up points",
+            "practice_prompt": "A reflective question for the student"
+        }}
+
+        CONTEXT:
+        {context}
+        """
+        response = model.generate_content(prompt)
+        return AIService._parse_json(response.text)

@@ -64,7 +64,7 @@ async def get_summary(req: QueryRequest):
         return {"summary": summary}
     except Exception as e:
         logger.error(f"Summary error: {e}")
-        raise HTTPException(status_code=500, detail="Failed to generate summary")
+        raise HTTPException(status_code=500, detail=f"Generation failed: {str(e)}")
 
 @app.post("/quiz")
 async def get_quiz(req: QueryRequest):
@@ -97,6 +97,16 @@ async def chat(req: QueryRequest):
     except Exception as e:
         logger.error(f"Chat error: {e}")
         raise HTTPException(status_code=500, detail="Failed to get chat response")
+
+@app.post("/lecture")
+async def get_lecture(req: QueryRequest):
+    try:
+        context = VectorService.get_relevant_context(req.filename, "detailed explanation, core topics, main arguments, tutorial", k=10)
+        lecture = await AIService.generate_lecture(context)
+        return {"lecture": lecture}
+    except Exception as e:
+        logger.error(f"Lecture error: {e}")
+        raise HTTPException(status_code=500, detail="Failed to generate lecture")
 
 if __name__ == "__main__":
     import uvicorn

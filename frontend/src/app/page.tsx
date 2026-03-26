@@ -99,6 +99,7 @@ export default function Dashboard() {
         <div className="dashboard-grid">
           {[
             { title: 'AI Summary', desc: 'Get key takeaways in seconds.', path: '/summary', color: 'var(--accent-primary)' },
+            { title: 'AI Lectures', desc: 'Tutor-style breakdown of concepts.', path: '/lecture', color: 'var(--accent-secondary)' },
             { title: 'Interactive Quiz', desc: 'Test your knowledge with AI.', path: '/quiz', color: '#10b981' },
             { title: 'Flashcards', desc: 'Master concepts with active recall.', path: '/flashcards', color: '#f59e0b' }
           ].map((item) => (
