@@ -28,7 +28,7 @@ export default function Dashboard() {
     formData.append('file', selectedFile);
 
     try {
-      await axios.post('http://localhost:8000/upload', formData);
+      await axios.post(`${process.env.NEXT_PUBLIC_API_URL}/upload`, formData);
       setStatus('Successfully indexed!');
       localStorage.setItem('currentFile', selectedFile.name);
     } catch (err) {
