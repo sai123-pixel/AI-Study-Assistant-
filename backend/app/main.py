@@ -37,7 +37,7 @@ async def health():
     return {"status": "online", "engine": "Gemini-2.0"}
 
 @app.post("/upload")
-async def upload_pdf(file: UploadFile = File(...)):
+def upload_pdf(file: UploadFile = File(...)):
     try:
         file_path = os.path.join(Config.UPLOAD_DIR, file.filename)
         with open(file_path, "wb") as buffer:
@@ -45,12 +45,19 @@ async def upload_pdf(file: UploadFile = File(...)):
         
         # 1. Extract Text
         text = PDFService.extract_text(file_path)
+        if not text or not text.strip():
+            raise HTTPException(
+                status_code=400,
+                detail="No readable text could be extracted from this PDF."
+            )
         PDFService.save_extracted_text(file.filename, text)
         
         # 2. Vectorize
         VectorService.create_vector_store(text, file.filename)
         
         return {"filename": file.filename, "status": "processed"}
+    except HTTPException:
+        raise
     except Exception as e:
         logger.error(f"Upload error: {e}")
         raise HTTPException(status_code=500, detail=str(e))

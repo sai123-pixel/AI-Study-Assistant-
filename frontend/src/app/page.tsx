@@ -33,7 +33,11 @@ export default function Dashboard() {
       localStorage.setItem('currentFile', selectedFile.name);
     } catch (err) {
       console.error(err);
-      setStatus('Upload failed. Is the backend running?');
+      if (axios.isAxiosError(err) && err.response?.data?.detail) {
+        setStatus(`Upload failed: ${err.response.data.detail}`);
+      } else {
+        setStatus('Upload failed. Is the backend running?');
+      }
     } finally {
       setIsUploading(false);
     }

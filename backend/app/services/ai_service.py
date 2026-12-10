@@ -3,6 +3,9 @@ import json
 import re
 from app.core.config import Config
 
+if Config.GOOGLE_API_KEY:
+    genai.configure(api_key=Config.GOOGLE_API_KEY)
+
 class AIService:
     def __init__(self):
         if Config.GOOGLE_API_KEY:

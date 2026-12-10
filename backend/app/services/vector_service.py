@@ -16,11 +16,16 @@ class VectorService:
 
     @staticmethod
     def create_vector_store(text: str, filename: str):
+        if not text or not text.strip():
+            raise ValueError("Cannot create vector index from empty text.")
+
         text_splitter = RecursiveCharacterTextSplitter(
             chunk_size=1000,
             chunk_overlap=200
         )
         chunks = text_splitter.split_text(text)
+        if not chunks:
+            raise ValueError("No text chunks were produced for indexing.")
         
         vs = FAISS.from_texts(chunks, VectorService.get_embeddings())
         save_path = os.path.join(Config.VECTOR_DIR, filename)
